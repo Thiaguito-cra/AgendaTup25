@@ -1,123 +1,156 @@
-html, body { height: 100%; }
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-
-body{
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-
-.background-container{
-  position: fixed; inset: 0;
-  display: grid; place-items: center;
-}
-
-form{
-  width: min(90vw, 420px);
-  background: #0b0b0b;
-  padding: 32px 28px;
-  border-radius: 18px;
-  box-shadow: 0 20px 40px rgba(0,0,0,.45);
-  display: flex; flex-direction: column;
-}
-
-
-.login-inicial{
-  text-align: center;
-  margin-bottom: 18px;
-  color: #fff;
-  font-size: 28px;
-  font-weight: 800;
-}
-
-.form-group{ margin-bottom: 14px; }
-label{
-  display: block;
-  color: white;
-  font-weight: 800;
-}
-
-input{
+:host 
+{
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  min-height: 100vh; 
   width: 100%;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid white;
-  background: linear-gradient(135deg, white);
-  color: black
-}
-input::placeholder{ color:#9aa4b2; }
-input:focus{
-  border-color:#3b82f6;
-  box-shadow: 0 0 0 3px rgba(59,130,246,.25);
+  background-color: #1a1816; 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-
-button{
-  width:100%;
-  margin-top: 6px;
-  padding: 12px 16px;
-  border: 0;
-  border-radius: 10px;
-  background: linear-gradient(90deg, #0b63ff, #0032aa);
-  color:#fff; font-weight:700; letter-spacing:.3px;
-  cursor:pointer;
-  transition: transform .06s ease, filter .2s ease;
-}
-button:hover{ filter: brightness(1.08); }
-button:active{ transform: translateY(1px); }
-
-
-.registro{ color:#cbd5e1; font-size:.9rem; margin-top:14px; text-align:center; }
-.registro a{ color:#60a5fa; text-decoration:none; font-weight:700; }
-.registro a:hover{ text-decoration:underline; }
-
-
-input:-moz-ui-invalid { box-shadow: none; }
-
-
-input:required:invalid {
-  border-color: #ef4444;
-}
-input:required:invalid:focus {
-  border-color: #ef4444;
-  box-shadow: 0 0 0 3px rgba(239, 68, 68, .25);
+.login-page-wrapper 
+{
+  padding: 20px;
 }
 
-input:valid {
-  border-color: #22c55e;
-}
-input:valid:focus {
-  border-color: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, .25);
-}
-
-
-input:-moz-ui-invalid { box-shadow: none; }
-
-form:has(input:required:invalid) button[type="submit"] {
-  pointer-events: none;
-  opacity: .6;
-  filter: grayscale(15%);
-  cursor: not-allowed;
+#login-card 
+{
+  width: min(90vw, 400px); 
+  background-color: #2c2a28; 
+  padding: 35px 30px;
+  border-radius: 8px; 
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); 
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-
-form:not(:has(input:required:invalid)) button[type="submit"] {
-  pointer-events: auto;
-  opacity: 1;
-  filter: none;
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; 
 }
-.error {
-  display: none;
-  color: #ef4444;
-  font-size: 0.8rem;
+
+.card-title {
+  text-align: center;
+  color: #e0e0e0; 
+  font-size: 24px;
+  font-weight: 600; 
+  letter-spacing: 1px;
+  margin-bottom: 10px; 
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px; 
+}
+
+label {
+  color: #b0b0b0; 
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  color: #777; 
+  font-size: 16px;
+}
+
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px 14px 12px 40px; 
+  border-radius: 6px; 
+  border: 1px solid #555; 
+  background-color: #3a3836; 
+  color: #e0e0e0; 
+  font-size: 16px;
+  outline: none; 
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &::placeholder {
+    color: #888; 
+  }
+  &:focus {
+    border-color: #a09080; 
+    box-shadow: 0 0 0 2px rgba(160, 144, 128, 0.2); 
+  }
+}
+
+
+.submit-button {
+  width: 100%;
+  margin-top: 10px; 
+  padding: 14px 16px;
+  border: none;
+  border-radius: 6px;
+  background-color: #807060; 
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+
+  &:hover {
+    background-color: #908070; 
+  }
+
+  &:active {
+    transform: translateY(1px); 
+  }
+
+  
+  &:disabled {
+    background-color: #555;
+    color: #999;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}
+
+
+.error-message {
+  color: #fca5a5; 
+  font-size: 13px;
   margin-top: 4px;
+
+  &.global-error {
+    text-align: center;
+    background-color: rgba(239, 68, 68, 0.1); 
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
 }
 
+//se lo chat para el borde rojo en los inputs
+input:required:invalid:not(:placeholder-shown):not(:focus) {
+  border-color: #ef4444; 
+}
 
-input:invalid:not(:placeholder-shown) ~ .error {
-  display: block;
+.register-prompt {
+  color: #a0a0a0; 
+  font-size: 14px;
+  margin-top: 15px;
+  text-align: center;
+
+  a {
+    color: #b0a090; 
+    text-decoration: none;
+    font-weight: 600;
+
+    &:hover {
+      text-decoration: underline;
+      color: #c0b0a0; 
+    }
+  }
 }

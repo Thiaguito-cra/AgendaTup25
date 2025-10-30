@@ -1,12 +1,12 @@
 import { Component, inject, input, OnInit, viewChild } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { ContactsService } from '../../services/contacts-services';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Contact, NewContact } from '../../interfaces/contacto';
 
 @Component({
   selector: 'app-new-edit-contact',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink],
   templateUrl: './new-edit-contact.html',
   styleUrl: './new-edit-contact.scss'
 })

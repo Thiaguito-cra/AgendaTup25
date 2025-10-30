@@ -26,8 +26,10 @@ export class ContactListItem {
       text: "¡No podrás revertir esto despues !",
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#3085d6',
-      cancelButtonColor: '#d33',
+      background: '#2c2a28', // Fondo
+      color: '#e0e0e0',      // Texto
+      confirmButtonColor: '#7f1d1d', // Color de peligro (rojo oscuro)
+      cancelButtonColor: '#4b5563', // Color de cancelar (gris)
       confirmButtonText: 'Sí, eliminar',
       cancelButtonText: 'Cancelar'
     });
@@ -37,17 +39,23 @@ export class ContactListItem {
       
       if (deleted) {
         this.onDelete.emit(this.contacto().id); 
-        Swal.fire(
-          '¡Eliminado!',
-          'El contacto ha sido eliminado.',
-          'success'
-        );
+        Swal.fire({
+          title: '¡Eliminado!',
+          text: 'El contacto ha sido eliminado.',
+          icon: 'success',
+          background: '#2c2a28', 
+          color: '#e0e0e0',      
+          confirmButtonColor: '#807060' 
+        });
       } else {
-        Swal.fire(
-          'Error',
-          'Hubo un problema al eliminar el contacto.',
-          'error'
-        );
+        Swal.fire({
+          title: 'Error',
+          text: 'Hubo un problema al eliminar el contacto.',
+          icon: 'error',
+          background: '#2c2a28', 
+          color: '#e0e0e0',     
+          confirmButtonColor: '#807060' 
+        });
       }
     }
   }

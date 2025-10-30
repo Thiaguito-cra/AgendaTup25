@@ -1,51 +1,56 @@
-<div class="contact-details-card">
-  @if(cargandoContacto){
-    <p class="loading-message">Cargando contacto...</p>
-  } @else if(!contacto) {
-    <p class="not-found-message">No se encontró el contacto</p>
-  } @else {
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
-    <header class="card-header">
-      <img [src]="contacto.image || 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='" alt="Imagen de {{contacto.firstName}}" class="profile-image">
-      <div class="name-container">
-        <h1>{{contacto.firstName}} {{contacto.lastName}}</h1>
+<div id="contact-detail-card">
+  @if(cargandoContacto){
+    <p class="status-message loading">Cargando contacto...</p>
+  }
+  @else if(!contacto) {
+    <p class="status-message not-found">No se encontró el contacto.</p>
+  }
+  @else {
+    <header class="detail-header">
+      <img [src]="contacto.image || 'assets/placeholder-avatar.png'" alt="Foto de {{contacto.firstName}}"
+           class="contact-avatar">
+      <div class="name-section">
+        <h1 class="contact-name">{{contacto.firstName}} {{contacto.lastName}}</h1>
         @if (contacto.isFavorite) {
-          <span class="favorite-badge" title="Contacto Favorito">⭐</span>
+          <i class="bi bi-star-fill favorite-indicator" title="Contacto Favorito"></i>
         }
       </div>
     </header>
 
-    <section class="contact-info">
-      <div class="info-item">
-        <i class="bi bi-envelope-fill icon"></i>
-        <span>{{contacto.email || 'Email no especificado'}}</span>
+    <section class="contact-information">
+      <div class="info-line">
+        <i class="bi bi-envelope info-icon"></i>
+        <span class="info-text">{{contacto.email || 'Sin email'}}</span>
       </div>
-      <div class="info-item">
-        <i class="bi bi-telephone-fill icon"></i>
-        <span>{{contacto.number}}</span>
+      <div class="info-line">
+        <i class="bi bi-telephone info-icon"></i>
+        <span class="info-text">{{contacto.number}}</span>
       </div>
-       <div class="info-item">
-        <i class="bi bi-geo-alt-fill icon"></i>
-        <span>{{contacto.address || 'Dirección no especificada'}}</span>
+      <div class="info-line">
+        <i class="bi bi-geo-alt info-icon"></i>
+        <span class="info-text">{{contacto.address || 'Sin dirección'}}</span>
       </div>
-      <div class="info-item">
-        <i class="bi bi-building-fill icon"></i>
-        <span>{{contacto.company || 'Compañia no especificada'}}</span>
+      <div class="info-line">
+        <i class="bi bi-building info-icon"></i>
+        <span class="info-text">{{contacto.company || 'Sin compañía'}}</span>
       </div>
     </section>
 
-    <section class="card-actions">
-      <button class="action-btn favorite-btn" (click)="toggleFavorite()">
+    <section class="action-buttons">
+      <button class="action-button favorite" (click)="toggleFavorite()">
         <i class="bi" [class.bi-star-fill]="contacto.isFavorite" [class.bi-star]="!contacto.isFavorite"></i>
         {{ contacto.isFavorite ? 'Quitar Favorito' : 'Marcar Favorito' }}
       </button>
 
-      <a class="action-btn edit-btn" [routerLink]="['/contacts', id(), 'edit']">
+      <a class="action-button edit" [routerLink]="['/contacts', id(), 'edit']">
         <i class="bi bi-pencil-fill"></i>
-        Editar
+        Editar Contacto
       </a>
 
-      <button class="action-btn delete-btn" (click)="deleteContact()" [disabled]="cargandoEliminar">
+      <button class="action-button delete" (click)="deleteContact()" [disabled]="cargandoEliminar">
         @if(cargandoEliminar){
           <span class="spinner"></span> Eliminando...
         } @else {
@@ -56,7 +61,7 @@
     </section>
 
     @if(errorEliminar){
-      <p class="error-message">Ocurrió un error al eliminar el contacto.</p>
+      <p class="status-message error">No se pudo eliminar el contacto.</p>
     }
   }
 </div>

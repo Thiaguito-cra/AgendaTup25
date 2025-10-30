@@ -36,9 +36,9 @@ export class LoginPage {
         icon: 'error',
         title: 'Error de Autenticación',
         text: 'El correo electrónico o la contraseña son incorrectos. Por favor, intente de nuevo.',
-        background: '#1a1b21', 
-        color: '#e5e7eb',      
-        confirmButtonColor: '#3b82f6'
+         background: '#2c2a28', 
+        color: '#e0e0e0',     
+        confirmButtonColor: '#807060' 
       });
     }
   }

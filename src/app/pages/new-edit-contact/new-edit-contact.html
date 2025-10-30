@@ -1,56 +1,71 @@
-<div id="container" class="card">
-  @if(id()){
-    <h2>Editar contacto</h2>
-  } @else {
-    <h2>Nuevo contacto</h2>
-  }
-  <form (ngSubmit)="handleFormSubmission(newContactForm)" #newContactForm="ngForm">
-    <div>
-      <label for="first-name">Nombre*</label>
-      <input id="first-name" name="firstName" type="text" ngModel required="true" minlength="2" maxlength="20" #firstName="ngModel">
-      @if (firstName.dirty && firstName.invalid) {
-        <p class="error">El nombre es obligatorio y no puede ser una sola letra.</p>
-      }
-    </div>
-    <div>
-      <label for="last-name">Apellido</label>
-      <input id="last-name" name="lastName" type="text" ngModel maxlength="20">
-    </div>
-    <div>
-      <label for="phone">Teléfono*</label>
-      <input id="phone" name="number" type="text" ngModel required="true" minlength="3" maxlength="30">
-    </div>
-    <div>
-      <label for="email">Email</label>
-      <input id="email" name="email" type="email" ngModel maxlength="40">
-    </div>
-    <div>
-      <label for="favorite">Favorito</label>
-      <input id="favorite" name="isFavorite" type="checkbox" ngModel>
-    </div>
-    <div>
-      <label for="address">Dirección</label>
-      <input id="address" name="address" type="text" ngModel minlength="5">
-    </div>
-    <div>
-      <label for="company">Compañía</label>
-      <input id="company" name="company" type="text" ngModel minlength="2">
-    </div>
-    <div>
-      <label for="image">URL Imagen</label>
-      <input id="image" name="image" type="text" ngModel minlength="10">
-    </div>
-    @if (errorEnBack) {
-      <p class="error">Error indeterminado, intente nuevamente.</p>
-    }
+<div class="contact-form-page-wrapper">
 
-    <div class="form-actions">
-      @if(id()){
-        <button type="submit" [disabled]="newContactForm.invalid">Guardar Cambios</button>
-      } @else {
-        <button type="submit" [disabled]="newContactForm.invalid">Agregar Contacto</button>
+  <div id="contact-form-card">
+
+    <h2 class="card-title">
+      @if(id()){ Editar Contacto } @else { Nuevo Contacto }
+    </h2>
+
+    <form class="contact-form-grid" (ngSubmit)="handleFormSubmission(newContactForm)" #newContactForm="ngForm">
+
+      <div class="input-group">
+        <label for="first-name">Nombre*</label>
+        <input id="first-name" name="firstName" type="text" ngModel required="true" minlength="2" maxlength="20" #firstName="ngModel" placeholder="Nombre">
+        @if (firstName.dirty && firstName.invalid) {
+          <p class="error-message">El nombre es obligatorio (mín. 2 letras).</p>
+        }
+      </div>
+
+      <div class="input-group">
+        <label for="last-name">Apellido</label>
+        <input id="last-name" name="lastName" type="text" ngModel maxlength="20" placeholder="Apellido">
+      </div>
+
+      <div class="input-group">
+        <label for="phone">Teléfono*</label>
+        <input id="phone" name="number" type="text" ngModel required="true" minlength="3" maxlength="30" placeholder="Número de teléfono">
+         @if (newContactForm.controls['number']?.dirty && newContactForm.controls['number']?.invalid) { <p class="error-message">El teléfono es obligatorio.</p>
+        }
+      </div>
+
+      <div class="input-group">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" ngModel maxlength="40" placeholder="Correo electrónico">
+        </div>
+
+      <div class="input-group full-width"> <label for="address">Dirección</label>
+        <input id="address" name="address" type="text" ngModel minlength="5" placeholder="Dirección">
+      </div>
+
+      <div class="input-group">
+        <label for="company">Compañía</label>
+        <input id="company" name="company" type="text" ngModel minlength="2" placeholder="Empresa o lugar de trabajo">
+      </div>
+
+      <div class="input-group">
+        <label for="image">URL Imagen</label>
+        <input id="image" name="image" type="text" ngModel minlength="10" placeholder="http://...">
+      </div>
+
+         <div class="input-group checkbox-group">
+        <label for="favorite">Marcar como Favorito</label>
+        <div class="checkbox-wrapper">
+            <input id="favorite" name="isFavorite" type="checkbox" ngModel>
+            <label for="favorite" class="custom-checkbox"></label>
+        </div>
+      </div>
+
+      @if (errorEnBack) {
+        <p class="error-message global-error full-width">Error al guardar. Intente nuevamente.</p>
       }
-      <a routerLink="/" class="btn-secondary">Volver a la lista de contactos</a>
-    </div>
-  </form>
-</div>
+
+      <div class="form-buttons full-width">
+        @if(id()){
+          <button type="submit" class="submit-button" [disabled]="newContactForm.invalid">Guardar Cambios</button>
+        } @else {
+          <button type="submit" class="submit-button" [disabled]="newContactForm.invalid">Agregar Contacto</button>
+        }
+        <a routerLink="/" class="cancel-button">Cancelar</a>
+      </div>
+
+    </form> 

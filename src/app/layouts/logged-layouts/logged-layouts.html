@@ -1,9 +1,27 @@
-<nav>
-    <a [routerLink]='["/"]' routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Usuarios</a>
-    <a [routerLink]='["/groups"]' routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Grupo</a>
-    <button (click)="logout()">Logout</button>
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<nav class="main-navbar">
+  <div class="nav-links">
+    <a class="nav-link"
+       [routerLink]='["/"]'
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact: true}">
+       Usuarios
+    </a>
+    <a class="nav-link"
+       [routerLink]='["/groups"]'
+       routerLinkActive="active"
+       [routerLinkActiveOptions]="{exact: true}">
+       Grupo
+    </a>
+  </div>
+
+  <button class="logout-button" (click)="logout()">
+    <i class="bi bi-box-arrow-right"></i> Salir
+  </button>
 </nav>
 
-<main>
- <router-outlet/>
+<main class="main-content">
+  <router-outlet/>
 </main>

@@ -1,9 +1,25 @@
-<p>
-     Contacto Nº {{index() +1}} {{contacto().firstName}} {{contacto().lastName}}
-  @if(contacto().isFavorite){
-  ⭐
- }
- <a [routerLink]="['/contacts',contacto().id]">Ver detalle del contacto</a>
- <a [routerLink]="['/contacts',contacto().id,'edit']">Editar</a>
- <button (click)="deleteContact()">Borrar</button>
-</p>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<div class="contact-item-card">
+
+  <div class="item-info">
+    <span class="contact-name">{{contacto().firstName}} {{contacto().lastName}}</span>
+    <span class="contact-index">(Contacto Nº {{index() + 1}})</span>
+    @if(contacto().isFavorite) {
+      <i class="bi bi-star-fill favorite-indicator" title="Contacto Favorito"></i>
+    }
+  </div>
+
+  <div class="item-actions">
+    <a [routerLink]="['/contacts', contacto().id]" class="action-link">
+      <i class="bi bi-eye-fill"></i> Detalle
+    </a>
+    <a [routerLink]="['/contacts', contacto().id, 'edit']" class="action-link">
+      <i class="bi bi-pencil-fill"></i> Editar
+    </a>
+    <button (click)="deleteContact()" class="action-button delete">
+      <i class="bi bi-trash-fill"></i> Borrar
+    </button>
+  </div>
+
+</div>

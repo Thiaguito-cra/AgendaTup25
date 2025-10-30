@@ -1,3 +1,100 @@
-p{
-    color: red;
+:host {
+  display: block; 
+  background-color: #3a3836; 
+  border-radius: 6px;
+  border: 1px solid #555;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    border-color: #777;
+    background-color: #403e3c; 
+  }
+}
+
+.contact-item-card {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  padding: 15px 20px;
+  flex-wrap: wrap; 
+  gap: 15px; 
+}
+
+.item-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-grow: 1; 
+  min-width: 150px; 
+}
+
+.contact-name {
+  color: #e0e0e0;
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.contact-index {
+  color: #999; 
+  font-size: 13px;
+}
+
+.favorite-indicator {
+  color: #facc15; 
+  font-size: 16px;
+}
+
+.item-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0; 
+}
+
+.action-link, .action-button {
+  display: inline-flex; 
+  align-items: center;
+  gap: 6px; 
+  padding: 7px 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: 
+  background-color 0.2s ease, 
+  border-color 0.2s ease, color 0.2s ease, 
+  transform 0.1s ease;
+
+  i { 
+    font-size: 14px; 
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+.action-link {
+  background-color: #555; 
+  border-color: #666;
+  color: #ddd; 
+
+  &:hover {
+    background-color: #666;
+    border-color: #777;
+    color: #fff;
+  }
+}
+
+.action-button.delete {
+  background-color: transparent; 
+  border-color: #7f1d1d; 
+  color: #fca5a5; 
+
+  &:hover {
+    background-color: rgba(127, 29, 29, 0.2); 
+    border-color: #ef4444; 
+    color: #ef4444; 
+  }
 }

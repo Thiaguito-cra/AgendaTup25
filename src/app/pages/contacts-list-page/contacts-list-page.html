@@ -1,13 +1,19 @@
-<div class="contacts-card">
-  <h1>Contactos</h1>
+<div id="contact-list-card">
 
-  <div class="contacts-list">
+  <h1 class="card-title">Mis Contactos</h1>
+
+  <div class="contact-items-container">
     @for (contacto of contactsService.contacts; track $index) {
-        <app-contact-list-item [contacto]="contacto" [index]="$index" />
+      <app-contact-list-item [contacto]="contacto" [index]="$index" />
     } @empty {
-      <p class="empty-state">No hay contactos, <a routerLink="/contacts/new">agregá uno</a>.</p>
+      <p class="empty-list-message">
+        Aún no tienes contactos. <a routerLink="/contacts/new">¡Agrega el primero!</a>
+      </p>
     }
   </div>
 
-  <a routerLink="/contacts/new" class="cta-new">Nuevo contacto +</a>
+  <a routerLink="/contacts/new" class="add-contact-button">
+    <i class="bi bi-plus-lg"></i> Nuevo Contacto
+  </a>
+
 </div>
